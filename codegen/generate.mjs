@@ -52,6 +52,13 @@ const SKIP_OPERATIONS = new Set([
   // after 1.19.0. Kept out until the next release decides whether it becomes a
   // tool next to get_key_activity, which changes the published tool count.
   'GetKeyErrors',
+  // Filing story (/v1/filings/{accession}/story) and the insider buying rank
+  // (/v1/scores/{ticker}, /history), added to the API after 1.19.1. Kept out of
+  // the 1.19.2 security release so it changes no tools; a later release adds
+  // them, which changes the published tool count.
+  'GetFilingStory',
+  'GetInsiderBuyingRank',
+  'GetInsiderBuyingRankHistory',
 ])
 
 // Operations that have a hand-written tool wrapper in src/tools/*.ts. The

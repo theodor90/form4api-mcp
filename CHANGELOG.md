@@ -27,6 +27,18 @@ This ensures clients can always see what tools are available in a given version 
 
 ## [Unreleased]
 
+## [1.19.2] — 2026-12-17
+
+**Tool count: 40** (unchanged). Security release: no tool added, renamed or removed.
+
+### Security
+- Updated dependencies to clear every `npm audit` advisory (2 critical, 4 high, 3 moderate), including `cross-spawn`, `proxy-addr`, `fast-uri`, `ip-address`, `body-parser`, `qs`, `hono` and `@hono/node-server`.
+- Moved `zod` from 3.x to 4.6.7. Zod 3 has no fix for GHSA-mrhx-c7xc-m3w5 (memory exhaustion while validating oversized constrained collections). The strict-argument errors from 1.19.1 read the same.
+
+### Changed
+- Integer arguments such as `page` and `per_page` now carry JSON Schema `minimum`/`maximum` safe-integer bounds where they had none. This comes from zod 4's schema output; accepted values are unchanged.
+- Regenerated from the live OpenAPI spec: the `get_webhook_events` and `list_webhooks` descriptions now explain webhook delivery filters.
+
 ## [1.19.1] — 2026-11-28
 
 **Tool count: 40** (unchanged). No tool added or renamed; `get_recent_filings` lost one argument.

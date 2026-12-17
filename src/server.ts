@@ -67,20 +67,16 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: t
  */
 export function strictArgs(toolName: string, shape: ZodRawShape) {
   const accepted = Object.keys(shape)
-  return z
-    .object(shape, {
-      errorMap: (issue, ctx) =>
-        issue.code === 'unrecognized_keys'
-          ? {
-              message:
-                `Unknown argument${issue.keys.length > 1 ? 's' : ''} ${issue.keys.map((k) => `"${k}"`).join(', ')}. ` +
-                (accepted.length
-                  ? `${toolName} accepts: ${accepted.join(', ')}.`
-                  : `${toolName} takes no arguments.`),
-            }
-          : { message: ctx.defaultError },
-    })
-    .strict()
+  // Returning undefined from `error` keeps zod's default message for every other issue.
+  return z.strictObject(shape, {
+    error: (issue) =>
+      issue.code === 'unrecognized_keys'
+        ? `Unknown argument${issue.keys.length > 1 ? 's' : ''} ${issue.keys.map((k) => `"${k}"`).join(', ')}. ` +
+          (accepted.length
+            ? `${toolName} accepts: ${accepted.join(', ')}.`
+            : `${toolName} takes no arguments.`)
+        : undefined,
+  })
 }
 
 type ToolResult = { content: Array<{ type: 'text'; text: string }>; isError?: true }
